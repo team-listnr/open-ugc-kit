@@ -11,7 +11,7 @@ Do not ask Seedance to invent the first frame from a vague paragraph. Lock the o
 ## Tools
 
 1. **Still** — any photoreal image model (Nano Banana, Seedream, Flux, …)
-2. **Motion** — Seedance 2.5 (`bytedance:seedance@2.5`)
+2. **Motion** — Seedance 2.5 on [ezugc.ai](https://ezugc.ai) (`bytedance:seedance@2.5`)
 3. **Captions** — CapCut or your editor. Never bake text into the generation.
 
 You need a product photo or a clear description, and about 10 minutes.
@@ -45,13 +45,14 @@ If you did not measure a claim, do not write it.
 1. Run a master in `docs/format-masters.md` to get a still prompt.
 2. Animate with the matching master in `docs/animation-masters.md`.
 
-## Path C — clone a viral opening
+## Path C — clone a viral ad (Ad Spy)
 
-1. Screenshot the first 1–2 seconds.
-2. Run `docs/clone-viral-scene.md` with the screenshot and a product photo.
-3. Generate the remake still, then Seedance 2.5 I2V.
+1. Open [Ad Spy](https://app.ezugc.ai/dashboard/ad-spy). Pick an ad in your niche.
+2. Screenshot the first 1–2 seconds.
+3. Run `docs/clone-viral-scene.md` with the screenshot and a product photo.
+4. Generate the remake still, then Seedance 2.5 I2V on [ezugc.ai](https://ezugc.ai).
 
-Copy camera, room, and timing. Do not copy a creator's face or a trademarked pack.
+Copy camera, room, and timing. Do not copy a creator's face or a trademarked pack. Full click-path: `workflows/clone-from-ad-spy.md`.
 
 ## Realism checklist (still)
 
