@@ -9,7 +9,9 @@ Give the model:
 - One benefit you can stand behind
 - Optional: city, season, price point, one objection
 
-Ask for **one** still prompt, 9:16, ready to paste into an image model. Then animate with the matching file in [animation-masters.md](animation-masters.md).
+Ask for **one** still prompt, 9:16, ready to paste into an image model. Then animate in Seedance 2.5 with the matching master in [animation-masters.md](animation-masters.md).
+
+Still rules for Seedance I2V: leave space around hands and product (they need room to move). Do not crop a hero packshot. Do not add on-screen text. Prefer a moment *before* the product is fully revealed.
 
 ---
 

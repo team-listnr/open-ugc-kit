@@ -18,42 +18,130 @@ SUFFIX = (
 
 UNBOXING_INTRO = """# Unboxing openings (U-01 to U-25)
 
-Copy a **still prompt**. Fill `[PRODUCT]`, `[PACKAGING]`, `[CREATOR]`. Generate 9:16. Then use the unboxing master in `docs/animation-masters.md`.
+Each scene has a **still prompt** (first frame) and a **Seedance 2.5 prompt** (image-to-video). Fill `[PRODUCT]`, `[PACKAGING]`, `[CREATOR]`. Generate the still at 9:16, then run Seedance 2.5: first frame = still, **8s**, **720×1280**, audio on. Draft at 480×854.
 
-The still is the first frame: package in hand, product not fully revealed.
+The still is the first frame: package in hand, product not fully revealed. See `docs/seedance-2.5.md`.
 """
 
 STREET_INTRO = """# Street interview openings (S-01 to S-25)
 
-Copy a **still prompt**. Fill `[PRODUCT]`, `[CREATOR]` (the interviewee). Generate 9:16. Then use the street-interview animation master.
+Each scene has a **still prompt** and a **Seedance 2.5 prompt**. Fill `[PRODUCT]`, `[CREATOR]` (the interviewee). Still at 9:16, then Seedance 2.5 I2V: 8s, 720×1280, audio on.
 
 The still is the interviewer's phone: subject mid-reaction, product in someone's hands.
 """
 
 FACE_INTRO = """# Face-cam review openings (F-01 to F-25)
 
-Copy a **still prompt**. Fill `[PRODUCT]`, `[CREATOR]`. Generate 9:16, front camera. Then use the face-cam animation master.
+Each scene has a **still prompt** and a **Seedance 2.5 prompt**. Fill `[PRODUCT]`, `[CREATOR]`. Still at 9:16, front camera. Then Seedance 2.5 I2V: 8s, 720×1280, audio on.
 """
 
 QA_INTRO = """# Q&A / who sells more openings (Q-01 to Q-25)
 
-Copy a **still prompt**. Fill `[PRODUCT]` and two people inside `[CREATOR]` (example: `two friends, late 20s, one in a baseball cap`). Generate 9:16. Then use the Q&A animation master.
+Each scene has a **still prompt** and a **Seedance 2.5 prompt**. Fill `[PRODUCT]` and two people inside `[CREATOR]` (example: `two friends, late 20s, one in a baseball cap`). Still at 9:16, then Seedance 2.5 I2V: 8s, 720×1280, audio on.
 """
 
+I2V_TAIL = (
+    "Light: keep the existing lighting and composition.\n\n"
+    "No subtitles. No on-screen text. No watermark. One continuous take, no cuts. "
+    "[PRODUCT] is rigid. It does not melt or change label. Five fingers on each hand.\n\n"
+    "**Seedance 2.5:** duration `8` · `720×1280` · draft `480×854` · audio on · first frame = the still."
+)
 
-def block(sid: str, title: str, hook: str, body: str) -> str:
+
+def infer_audio(body: str, fmt: str) -> str:
+    s = body.lower()
+    if any(k in s for k in ("kitchen", "island", "counter", "fridge", "sink", "dish")):
+        return "tape or cardboard, a short breath, fridge hum, mug on laminate. No BGM, only ambient and action sounds."
+    if any(k in s for k in ("car", "passenger", "driver", "windshield", "parking")):
+        return "cabin rattle, distant traffic, seat fabric, a short breath. No BGM, only ambient and action sounds."
+    if any(k in s for k in ("street", "sidewalk", "subway", "bus ", "mall", "campus", "park", "boardwalk")):
+        return "outdoor ambience, faint voices or traffic, product tap in the hands. No BGM, only ambient and action sounds."
+    if any(k in s for k in ("bathroom", "vanity", "shower", "mirror")):
+        return "small-room echo, plastic or glass tap, close voice. No BGM, only ambient and action sounds."
+    if any(k in s for k in ("gym", "locker")):
+        return "locker-room hum, zipper, bottle or box tap. No BGM, only ambient and action sounds."
+    if any(k in s for k in ("cafe", "bookstore", "latte")):
+        return "cafe murmur, cup on saucer, paper rustle. No BGM, only ambient and action sounds."
+    if any(k in s for k in ("office", "desk", "cubicle", "laptop")):
+        return "HVAC, keyboard leftover, package rustle. No BGM, only ambient and action sounds."
+    if fmt == "unboxing":
+        return "tape or cardboard, a short breath, room tone of this room. No BGM, only ambient and action sounds."
+    if fmt == "street":
+        return "street ambience, faint traffic, their short reply. No BGM, only ambient and action sounds."
+    if fmt == "face":
+        return "close-mic voice, room tone of this room, one product handling sound. No BGM, only ambient and action sounds."
+    return "two overlapping voices, room tone, a product tap. No BGM, only ambient and action sounds."
+
+
+def i2v_prompt(fmt: str, hook: str, body: str) -> str:
+    audio = infer_audio(body, fmt)
+    said = f'They look at the lens and say: "{hook}".'
+    if fmt == "unboxing":
+        shot = (
+            "An 8-second vertical UGC clip, 9:16.\n\n"
+            "Shot: handheld phone, chest height over the package, organic micro-shake, no dolly, no orbit, no cinematic grade.\n\n"
+            "Subject: keep the person, room, wardrobe, [PACKAGING], and [PRODUCT] identical to the first frame. Do not redesign the label.\n\n"
+            "Action:\n"
+            "[0-2s]: hands settle on [PACKAGING], eyes flick to the lens, mouth already moving.\n"
+            "[2-6s]: open the package the real way — peel tape, lift a flap, or pop a lid. Do not skip to a clean hero. [PRODUCT] stays inside until this window.\n"
+            f"[6-8s]: lift [PRODUCT] into the lower third, turn it once in the same light. {said}\n\n"
+            f"Audio: {audio}"
+        )
+    elif fmt == "street":
+        shot = (
+            "An 8-second vertical UGC clip, 9:16.\n\n"
+            "Shot: handheld interviewer phone, arm's length, slight wide-angle distortion, organic micro-shake, no gimbal smoothness, no cinematic grade.\n\n"
+            "Subject: keep both people, the street, wardrobe, and [PRODUCT] identical to the first frame. Do not add crew or new bystanders.\n\n"
+            "Action:\n"
+            "[0-2s]: interviewee finishes hearing the question, eyes go from interviewer to [PRODUCT].\n"
+            f"[2-6s]: they turn [PRODUCT], feel the weight, or bring it closer to read. Background pedestrians drift, they do not teleport. {said}\n"
+            "[6-8s]: a real laugh, grimace, or shrug, then they lift [PRODUCT] a little toward the lens.\n\n"
+            f"Audio: {audio}"
+        )
+    elif fmt == "face":
+        shot = (
+            "An 8-second vertical UGC clip, 9:16, front camera.\n\n"
+            "Shot: handheld front camera, selfie-arm fatigue (tiny drift), no switch to a rear camera, no gimbal, no cinematic grade.\n\n"
+            "Subject: keep the same face, hair, wardrobe, room, and [PRODUCT] as the first frame. Do not apply a beauty filter over time.\n\n"
+            "Action:\n"
+            "[0-2s]: talking to the lens, natural blinks, small head movement. The hand with [PRODUCT] gestures once.\n"
+            f"[2-6s]: bring [PRODUCT] closer or do one real use (pump, shake, uncap, unfold). Face stays in frame. {said}\n"
+            "[6-8s]: settle back, finish the thought, same energy as the still.\n\n"
+            f"Audio: {audio}"
+        )
+    else:
+        shot = (
+            "An 8-second vertical UGC clip, 9:16.\n\n"
+            "Shot: handheld phone capturing both people, slight wide, organic micro-shake, no split screen, no vs graphic, no cinematic grade.\n\n"
+            "Subject: keep both people, the room, wardrobe, and the single [PRODUCT] identical to the first frame. Do not clone the product.\n\n"
+            "Action:\n"
+            "[0-2s]: the asker is already finishing the question. The other person starts to answer.\n"
+            f"[2-6s]: they talk over each other a little. [PRODUCT] gets pointed at, passed, or tapped. One head-shake, one lean-in. {said}\n"
+            "[6-8s]: both glance at the lens as if they remembered the camera, then a laugh or an argument face.\n\n"
+            f"Audio: {audio}"
+        )
+    return shot + "\n\n" + I2V_TAIL
+
+
+def block(sid: str, title: str, hook: str, body: str, fmt: str) -> str:
     still = PREFIX + body.strip() + SUFFIX
     return (
         f"## {sid} — {title}\n\n"
         f"**Hook line (caption later):** {hook}\n\n"
-        f"**Still prompt:**\n\n{still}\n"
+        f"**Still prompt:**\n\n{still}\n\n"
+        f"**Seedance 2.5 prompt** (I2V, first frame = the still):\n\n{i2v_prompt(fmt, hook, body)}\n"
     )
 
 
-def write(name: str, intro: str, scenes: list[tuple[str, str, str, str]]) -> None:
+def write(
+    name: str,
+    intro: str,
+    scenes: list[tuple[str, str, str, str]],
+    fmt: str,
+) -> None:
     parts = [intro, ""]
     for sid, title, hook, body in scenes:
-        parts.append(block(sid, title, hook, body))
+        parts.append(block(sid, title, hook, body, fmt))
     (OUT / name).write_text("\n".join(parts).rstrip() + "\n", encoding="utf-8")
     print(f"wrote {name} ({len(scenes)} scenes)")
 
@@ -796,10 +884,10 @@ QA = [
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     assert len(UNBOXING) == 25 and len(STREET) == 25 and len(FACE) == 25 and len(QA) == 25
-    write("unboxing.md", UNBOXING_INTRO, UNBOXING)
-    write("street-interview.md", STREET_INTRO, STREET)
-    write("face-cam-review.md", FACE_INTRO, FACE)
-    write("qa-who-sells-more.md", QA_INTRO, QA)
+    write("unboxing.md", UNBOXING_INTRO, UNBOXING, "unboxing")
+    write("street-interview.md", STREET_INTRO, STREET, "street")
+    write("face-cam-review.md", FACE_INTRO, FACE, "face")
+    write("qa-who-sells-more.md", QA_INTRO, QA, "qa")
 
 
 if __name__ == "__main__":

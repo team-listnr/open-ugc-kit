@@ -1,88 +1,122 @@
-# Animation master prompts
+# Seedance 2.5 animation masters
 
-Paste the still into an image-to-video model. Then paste the matching master below. Replace brackets. Keep duration 8–12s unless the model caps lower.
+Image-to-video. Attach the still as the **first frame**. Paste the matching master. Fill brackets.
 
-Shared negatives for every master (append as-is):
+These follow the Seedance 2.5 five-layer brief: shot → subject continuity → timed action → light → audio. See [seedance-2.5.md](seedance-2.5.md).
+
+**Settings every time**
 
 ```
-Keep identity, wardrobe, room, and product identical to the still. Handheld phone micro-shake only. No on-screen text, no captions, no watermark, no logo animation, no beauty filter, no extra fingers, no morphing packaging.
+model: bytedance:seedance@2.5
+duration: 8
+width: 720
+height: 1280
+audio: true
+first frame: the still
+optional: product photo as @Image1
+draft: 480 × 854, then re-run at 720 × 1280
+```
+
+Do not re-describe the still. Do not ask for cuts.
+
+---
+
+## 1. Unboxing
+
+```
+An 8-second vertical UGC clip, 9:16.
+
+Shot: handheld phone, chest height over the package, organic micro-shake, no dolly, no orbit, no cinematic grade.
+
+Subject: keep the person, room, wardrobe, [PACKAGING], and [PRODUCT] identical to the first frame. Do not redesign the label. @Image1 is the product if attached.
+
+Action:
+[0-2s]: hands settle on [PACKAGING], eyes flick to the lens, mouth already moving.
+[2-6s]: open the package the real way — peel tape, lift a flap, or pop a lid. Do not skip to a clean hero. [PRODUCT] stays inside until this window.
+[6-8s]: lift [PRODUCT] into the lower third, turn it once in the same light, look back at the lens and say: "[HOOK_LINE]".
+
+Light: keep the existing lighting and composition.
+
+Audio: cardboard, tape or plastic, a short breath, room tone of this room. No BGM, only ambient and action sounds.
+
+No subtitles. No on-screen text. No watermark. One continuous take, no cuts. [PRODUCT] is rigid. Five fingers on each hand.
 ```
 
 ---
 
-## 1. Unboxing motion
+## 2. Street interview
 
 ```
-Animate this still as an 8–12 second vertical UGC clip.
+An 8-second vertical UGC clip, 9:16.
 
-Motion, in order:
-0–2s: hands adjust [PACKAGING], tiny handheld shake, creator glances at the lens as if mid-sentence.
-2–6s: open the package the way a real person would — tape, flap, or lid. Do not skip to a clean reveal.
-6–10s: lift [PRODUCT] into the lower third or chest height. Turn it once so the label catches the same light as the still.
-10–12s: hold, look back at the lens, small nod or mouth movement as if saying [HOOK_LINE].
+Shot: handheld interviewer phone, arm's length, slight wide-angle distortion, organic micro-shake, no gimbal smoothness, no cinematic grade.
 
-Audio vibe (if the model supports diegetic sound): cardboard, plastic, a short breath, room tone. No music bed.
-No cut. One continuous take.
-```
+Subject: keep both people, the street, wardrobe, and [PRODUCT] identical to the first frame. Do not add crew, boom mics, or new bystanders.
 
----
+Action:
+[0-2s]: interviewee finishes hearing the question, eyes go from interviewer to [PRODUCT].
+[2-6s]: they turn [PRODUCT], feel the weight, or bring it closer to read. Mouth moves. Background pedestrians drift, they do not teleport. They say: "[HOOK_LINE]".
+[6-8s]: a real laugh, grimace, or shrug, then they lift [PRODUCT] a little toward the lens.
 
-## 2. Street interview motion
+Light: keep the existing lighting and composition.
 
-```
-Animate this still as an 8–12 second vertical UGC clip.
+Audio: street ambience, faint traffic or voices, product tap in the hands, their short reply. No BGM, only ambient and action sounds.
 
-Motion, in order:
-0–2s: interviewee finishes hearing the question, eyes flick from interviewer to [PRODUCT].
-2–7s: they turn the product, feel the weight, or bring it closer to read. Mouth moves in a short unscripted reply. Background pedestrians drift, do not teleport.
-7–10s: a real laugh, grimace, or "wait really" face. Shoulder shrug is fine.
-10–12s: they look back at the interviewer's phone lens and hold [PRODUCT] up a little.
-
-Keep both people locked. No new bystanders popping in. Wind in hair if outdoors. No music, no cut.
+No subtitles. No on-screen text. No watermark. One continuous take, no cuts. Two distinct people, same as frame 1. [PRODUCT] is rigid.
 ```
 
 ---
 
-## 3. Face-cam review motion
+## 3. Face-cam review
 
 ```
-Animate this still as an 8–12 second vertical UGC clip, front camera.
+An 8-second vertical UGC clip, 9:16, front camera.
 
-Motion, in order:
-0–3s: talking to lens, natural blinks, small head movement. Hand with [PRODUCT] gestures once.
-3–8s: bring [PRODUCT] closer to the camera or demonstrate one use (pump, shake, unfold, uncap). Keep the face in frame.
-8–12s: settle back, finish the thought, slight smile or skeptical look matching the still's energy.
+Shot: handheld front camera, selfie-arm fatigue (tiny drift), no switch to a rear camera, no gimbal, no cinematic grade.
 
-Selfie-arm fatigue is allowed (tiny drift). Do not switch to a rear camera. No jump cuts, no beauty filter ramping on.
-```
+Subject: keep the same face, hair, wardrobe, room, and [PRODUCT] as the first frame. Do not apply a beauty filter over time.
 
----
+Action:
+[0-2s]: talking to the lens, natural blinks, small head movement. The hand with [PRODUCT] gestures once.
+[2-6s]: bring [PRODUCT] closer or do one real use (pump, shake, uncap, unfold). Face stays in frame. They say: "[HOOK_LINE]".
+[6-8s]: settle back, finish the thought, same energy as the still.
 
-## 4. Q&A / who sells more motion
+Light: keep the existing lighting and composition.
 
-```
-Animate this still as an 8–12 second vertical UGC clip.
+Audio: close-mic voice, room tone of this room, one product handling sound. No BGM, only ambient and action sounds.
 
-Motion, in order:
-0–2s: the asker is already finishing the question. The other person starts to answer.
-2–8s: they talk over each other slightly. [PRODUCT] gets pointed at, passed, or tapped. One person shakes their head, the other leans in.
-8–12s: they both look at the lens for half a second, as if they remembered this is being filmed, then break into a laugh or an argument face.
-
-One take. Background stays put. No vs-graphic, no split screen, no text.
+No subtitles. No on-screen text. No watermark. One continuous take, no cuts. [PRODUCT] is rigid. Five fingers on each hand.
 ```
 
 ---
 
-## If the model warps the product
-
-Regenerate with this line added to the motion prompt:
+## 4. Q&A / who sells more
 
 ```
-[PRODUCT] is a rigid object. It does not melt, grow, or change label. Hands grip it with five fingers each.
+An 8-second vertical UGC clip, 9:16.
+
+Shot: handheld phone capturing both people, slight wide, organic micro-shake, no split screen, no vs graphic, no cinematic grade.
+
+Subject: keep both people, the room, wardrobe, and the single [PRODUCT] identical to the first frame. Do not clone the product. Do not add a third person.
+
+Action:
+[0-2s]: the asker is already finishing the question. The other person starts to answer.
+[2-6s]: they talk over each other a little. [PRODUCT] gets pointed at, passed, or tapped. One head-shake, one lean-in. One of them says: "[HOOK_LINE]".
+[6-8s]: both glance at the lens as if they remembered the camera, then a laugh or an argument face.
+
+Light: keep the existing lighting and composition.
+
+Audio: two overlapping voices, room tone, a product tap. No BGM, only ambient and action sounds.
+
+No subtitles. No on-screen text. No watermark. No lower-thirds. One continuous take, no cuts. [PRODUCT] is rigid.
 ```
 
-If the face drifts, add:
+---
+
+## If the product warps
+
+Add:
 
 ```
-Same person as frame 1 for the entire clip. Same hair part, same earrings, same skin tone.
+[PRODUCT] is a rigid object. It does not melt, grow, or change label. Hands grip it with five fingers each. Same person as frame 1 for the entire clip.
 ```

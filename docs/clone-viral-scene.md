@@ -2,7 +2,7 @@
 
 Use this when you have a reference opening (screenshot or screen recording of the first 1–2 seconds) and you want the same *shape* with your product.
 
-This is a reverse-engineering prompt. You run it in a text model (Claude, ChatGPT, Gemini) with the screenshot attached. It writes a still prompt. You then animate that still with the matching [animation master](animation-masters.md).
+This is a reverse-engineering prompt. You run it in a text model (Claude, ChatGPT, Gemini) with the screenshot attached. It writes a still prompt **and** a Seedance 2.5 I2V prompt. Animate with Seedance 2.5 (`bytedance:seedance@2.5`), 8s, 720×1280, audio on. See [seedance-2.5.md](seedance-2.5.md).
 
 ## What to attach
 
@@ -54,11 +54,20 @@ Fill these if I provided them, otherwise invent plausible UGC defaults:
 - Packaging: `[PACKAGING]`
 - Creator: `[CREATOR]`
 
-### B) Motion prompt (image-to-video)
+### B) Seedance 2.5 motion prompt (image-to-video)
 
-8–12 seconds. Handheld micro-shake. Preserve identity, wardrobe, and room from the still. Describe only what moves. No new objects. No text.
+Write an 8-second I2V prompt in this exact order: shot, subject continuity, timed action, light, audio.
 
-End with a one-line negative: no subtitles, no watermark, no logo animation, no beauty filter.
+Rules:
+- Do not re-describe the still. The first frame already is the picture.
+- Shot first: handheld phone UGC, organic micro-shake. No dolly, orbit, anamorphic, or cinematic grade unless the reference clearly uses that (almost never).
+- Subject: one continuity sentence (same people, wardrobe, room, product as frame 1).
+- Action: continuous `[0-2s] [2-6s] [6-8s]` windows, one dominant arc, copied from the reference's first 8 seconds of implied motion, with `[PRODUCT]` swapped in.
+- Put spoken words in quotes: They say: "[HOOK_LINE]".
+- Light: keep the existing lighting and composition.
+- Audio: `Audio:` plus diegetic sounds that match the room. Then `No BGM, only ambient and action sounds.`
+- End: `No subtitles. No on-screen text. No watermark. One continuous take, no cuts.`
+- Settings line after the prompt: duration 8, 720×1280, first frame = still A, audio on.
 
 After the two prompts, add a 4-line "what you copied" note: camera, light, energy, first motion. If the reference depends on a celebrity face or a trademarked set, say so and swap those for a generic stand-in.
 
@@ -68,7 +77,7 @@ After the two prompts, add a 4-line "what you copied" note: camera, light, energ
 
 1. Generate still A at 9:16.
 2. Check the realism checklist in [how-to-use](how-to-use.md).
-3. Run still A + prompt B in your image-to-video model.
+3. Run still A + prompt B in Seedance 2.5 I2V (8s, 720×1280, audio on). Draft at 480×854.
 4. Caption off-model.
 
 ## Guardrails
